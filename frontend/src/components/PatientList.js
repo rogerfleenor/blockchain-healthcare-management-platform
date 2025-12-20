@@ -21,6 +21,12 @@ const PatientList = ({ onSelectPatient }) => {
     setLoading(true);
     try {
       // TODO: Call API and update state
+      setLoading(true);
+      const response = await apiService.getPatients(1, 10, searchTerm);
+      setPatients(response.patients);
+      // console.log('response.patients', response.patients);
+      setPagination(response.pagination);
+      setError(null);   
     } catch (err) {
       setError(err.message);
     } finally {
@@ -70,13 +76,34 @@ const PatientList = ({ onSelectPatient }) => {
       {/* TODO: Implement patient list display */}
       {/* Map through patients and display them */}
       {/* Each patient should be clickable and call onSelectPatient with patient.id */}
-      <div className="patient-list">
-        {/* Your implementation here */}
-        <div className="placeholder">
-          <p>Patient list will be displayed here</p>
-          <p>Implement the patient list rendering</p>
+        <div className="table-wrapper">
+            <table className="clean-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody>
+              {patients.map(patient => (
+                <tr
+                key={patient.id}
+                className="table-row"
+                onClick={() => onSelectPatient(patient.id)}>
+                  <td>{patient.patientId}</td>
+                  <td>{patient.name}</td>
+                  <td>{patient.createdAt}</td>
+                </tr>
+              ))}
+            </tbody>
+            </table>
         </div>
-      </div>
+        {/* <div className="placeholder"> */}
+          {/* <p>Patient list will be displayed here</p> */}
+          {/* <p>Implement the patient list rendering</p> */}
+        {/* </div> */}
+
 
       {/* TODO: Implement pagination controls */}
       {/* Show pagination buttons if pagination data is available */}

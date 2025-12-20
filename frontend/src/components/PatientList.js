@@ -12,7 +12,7 @@ const PatientList = ({ onSelectPatient }) => {
   const [pagination, setPagination] = useState(null);
   const [inputValue, setInputValue] = useState(""); // live search value
 
-  // TODO: Implement the fetchPatients function
+  // Implement the fetchPatients function
   // This function should:
   // 1. Call apiService.getPatients with appropriate parameters (page, limit, search)
   // 2. Update the patients state with the response data
@@ -22,7 +22,7 @@ const PatientList = ({ onSelectPatient }) => {
     // Your implementation here
     setLoading(true);
     try {
-      // TODO: Call API and update state
+      // Call API and update state
       setLoading(true);
       const response = await apiService.getPatients(currentPage, 10, searchTerm);
       setPatients(response.patients);
@@ -39,7 +39,7 @@ const PatientList = ({ onSelectPatient }) => {
     fetchPatients();
   }, [currentPage, searchTerm]);
 
-  // TODO: Implement search functionality
+  // Implement search functionality
   // Add a debounce or handle search input changes
 
   const debouncedSetSearchValue = useMemo(
@@ -77,18 +77,18 @@ const PatientList = ({ onSelectPatient }) => {
     <div className="patient-list-container">
       <div className="patient-list-header">
         <h2>Patients</h2>
-        {/* TODO: Add search input field */}
+        {/* Add search input field */}
         <input
           type="text"
           placeholder="Search patients..."
           className="search-input"
           value ={inputValue}
           onChange={handleSearch}
-          // TODO: Add value, onChange handlers
+          // Add value, onChange handlers
         />
       </div>
 
-      {/* TODO: Implement patient list display */}
+      {/* Implement patient list display */}
       {/* Map through patients and display them */}
       {/* Each patient should be clickable and call onSelectPatient with patient.id */}
         <div className="table-wrapper">
@@ -120,7 +120,7 @@ const PatientList = ({ onSelectPatient }) => {
         {/* </div> */}
 
 
-      {/* TODO: Implement pagination controls */}
+      {/* Implement pagination controls */}
       {/* Show pagination buttons if pagination data is available */}
       {pagination && (
         <div className="pagination">

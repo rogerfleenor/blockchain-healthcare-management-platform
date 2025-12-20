@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import './PatientList.css';
 import { apiService } from '../services/apiService';
+import debounce from "lodash/debounce";
 
 const PatientList = ({ onSelectPatient }) => {
   const [patients, setPatients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(''); //debounced
   const [currentPage, setCurrentPage] = useState(1);
   const [pagination, setPagination] = useState(null);
+  const [inputValue, setInputValue] = useState(""); // live search value
 
   // TODO: Implement the fetchPatients function
   // This function should:
@@ -22,9 +24,8 @@ const PatientList = ({ onSelectPatient }) => {
     try {
       // TODO: Call API and update state
       setLoading(true);
-      const response = await apiService.getPatients(1, 10, searchTerm);
+      const response = await apiService.getPatients(currentPage, 10, searchTerm);
       setPatients(response.patients);
-      // console.log('response.patients', response.patients);
       setPagination(response.pagination);
       setError(null);   
     } catch (err) {
@@ -40,8 +41,20 @@ const PatientList = ({ onSelectPatient }) => {
 
   // TODO: Implement search functionality
   // Add a debounce or handle search input changes
+
+  const debouncedSetSearchValue = useMemo(
+    () => debounce((val) => {
+        setSearchTerm(val);
+        setCurrentPage(1); // reset to first page on new search
+      }
+    , 700),
+    []
+  );
+
   const handleSearch = (e) => {
-    // Your implementation here
+    setInputValue(e.target.value); // update live
+    debouncedSetSearchValue(e.target.value); // update search slowly
+     // reset to first page on new search
   };
 
   if (loading) {
@@ -69,6 +82,8 @@ const PatientList = ({ onSelectPatient }) => {
           type="text"
           placeholder="Search patients..."
           className="search-input"
+          value ={inputValue}
+          onChange={handleSearch}
           // TODO: Add value, onChange handlers
         />
       </div>
@@ -110,6 +125,19 @@ const PatientList = ({ onSelectPatient }) => {
       {pagination && (
         <div className="pagination">
           {/* Your pagination implementation here */}
+          <button
+            onClick={() => setCurrentPage(pagination.page - 1)}
+            disabled={pagination.page === 1}
+          >
+            Previous
+          </button>
+          <span>Page {pagination.page} of {pagination.totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(pagination.page + 1)}
+            disabled={pagination.page === pagination.totalPages}
+          >
+            Next
+          </button>
         </div>
       )}
     </div>

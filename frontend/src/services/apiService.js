@@ -17,6 +17,9 @@ export const apiService = {
   },
 
   // Patients
+
+  // TODO:Double check this logic search on page 2 does not appear to work correctly
+
   getPatients: async (page = 1, limit = 10, search = '') => {
     const response = await api.get('/patients', {
       params: { page, limit, search },

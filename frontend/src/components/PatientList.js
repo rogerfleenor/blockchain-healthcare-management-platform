@@ -114,12 +114,6 @@ const PatientList = ({ onSelectPatient }) => {
             </tbody>
             </table>
         </div>
-        {/* <div className="placeholder"> */}
-          {/* <p>Patient list will be displayed here</p> */}
-          {/* <p>Implement the patient list rendering</p> */}
-        {/* </div> */}
-
-
       {/* Implement pagination controls */}
       {/* Show pagination buttons if pagination data is available */}
       {pagination && (
@@ -145,5 +139,3 @@ const PatientList = ({ onSelectPatient }) => {
 };
 
 export default PatientList;
-
-

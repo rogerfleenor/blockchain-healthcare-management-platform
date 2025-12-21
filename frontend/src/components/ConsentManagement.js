@@ -8,27 +8,33 @@ const ConsentManagement = ({ account }) => {
   const [consents, setConsents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [filterStatus, setFilterStatus] = useState('all');
+  const [filterStatus, setFilterStatus] = useState('');
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [formData, setFormData] = useState({
     patientId: '',
     purpose: '',
   });
 
-  // TODO: Implement fetchConsents function
+  const showConsentsKeys = ['patientId', 'purpose', 'status', 'createdAt', 'blockchainTxHash'];
+
+  const [on, setOn] = React.useState(false);
+
+  // Implement fetchConsents function
   useEffect(() => {
     const fetchConsents = async () => {
       setLoading(true);
       try {
-        // TODO: Call apiService.getConsents with appropriate filters
-        // TODO: Update consents state
+        // Call apiService.getConsents with appropriate filters
+        const response = await apiService.getConsents(formData.patientId, filterStatus);
+        // Update consents state  
+        setConsents(response.consents);
+        setError(null);
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-
     fetchConsents();
   }, [filterStatus]);
 
@@ -57,10 +63,15 @@ const ConsentManagement = ({ account }) => {
 
   // TODO: Implement updateConsentStatus function
   // This should update a consent's status (e.g., from pending to active)
-  const handleUpdateStatus = async (consentId, newStatus) => {
+  const handleUpdateStatus = async (consentId, newStatus, eTarget) => {
+    console.log('eTargetChecked', eTarget.checked);
+    console.log('eTarget', eTarget);
     try {
-      // TODO: Call apiService.updateConsent to update the status
-      // TODO: Refresh consents list
+      // Call apiService.updateConsent to update the status
+      await apiService.updateConsent(consentId, {status: newStatus});
+      // Refresh consents list
+      const response = await apiService.getConsents(formData.patientId, filterStatus);
+      setConsents(response.consents);
     } catch (err) {
       alert('Failed to update consent: ' + err.message);
     }
@@ -86,13 +97,11 @@ const ConsentManagement = ({ account }) => {
           {showCreateForm ? 'Cancel' : 'Create New Consent'}
         </button>
       </div>
-
       {!account && (
         <div className="warning">
           Please connect your MetaMask wallet to manage consents
         </div>
       )}
-
       {showCreateForm && account && (
         <div className="create-consent-form">
           <h3>Create New Consent</h3>
@@ -127,11 +136,10 @@ const ConsentManagement = ({ account }) => {
           </form>
         </div>
       )}
-
       <div className="consent-filters">
         <button
-          className={filterStatus === 'all' ? 'active' : ''}
-          onClick={() => setFilterStatus('all')}
+          className={filterStatus === '' ? 'active' : ''}
+          onClick={() => setFilterStatus('')}
         >
           All
         </button>
@@ -148,16 +156,49 @@ const ConsentManagement = ({ account }) => {
           Pending
         </button>
       </div>
-
-      {/* TODO: Display consents list */}
+      {/* Display consents list */}
       <div className="consents-list">
-        {/* Your implementation here */}
         {/* Map through consents and display them */}
         {/* Show: patientId, purpose, status, createdAt, blockchainTxHash */}
         {/* Add buttons to update status for pending consents */}
-        <div className="placeholder">
-          <p>Consent list will be displayed here</p>
-          <p>Implement the consent list rendering</p>
+        <div className="table-wrapper"> 
+          <table className="clean-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Blockchain Tx Hash</th>
+              </tr>
+            </thead>
+            <tbody>
+              {consents.map((consent, index) => (
+                <tr className="table-row">
+                  {Object.entries(consent).map(([key, value]) => {
+                    if (showConsentsKeys.includes(key)) {
+                      if (key === 'status') {
+                        return <td>
+                          {value === 'active' ? 'Active' : 'Pending'} &nbsp;
+                          <label className="switch">
+                            <input
+                              type="checkbox"
+                              checked={value === 'active' ? true : false}
+                              onChange={(e) => handleUpdateStatus(consent.id, value, e.target)}
+                            />
+                            <span className="slider"/>
+                          </label>
+                        </td>;
+                      }
+                      return <td>{value}</td>;
+                    }
+                    return null;
+                  })}
+                </tr>
+              )
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

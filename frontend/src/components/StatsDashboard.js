@@ -7,20 +7,23 @@ const StatsDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // TODO: Implement fetchStats function
+  // Implement fetchStats function
   useEffect(() => {
     const fetchStats = async () => {
       setLoading(true);
       try {
-        // TODO: Call apiService.getStats()
-        // TODO: Update stats state
+        // Call apiService.getStats()
+        const response = await apiService.getStats();
+        console.log('Stats response:', response);
+        // Update stats state
+        setStats(response);
+        setError(null);
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-
     fetchStats();
   }, []);
 
@@ -43,14 +46,39 @@ const StatsDashboard = () => {
   return (
     <div className="stats-dashboard-container">
       <h2>Platform Statistics</h2>
-      
       {/* TODO: Display statistics in a nice grid layout */}
       {/* Show: totalPatients, totalRecords, totalConsents, activeConsents, pendingConsents, totalTransactions */}
       <div className="stats-grid">
         {/* Your implementation here */}
-        <div className="placeholder">
-          <p>Statistics will be displayed here</p>
-          <p>Implement the statistics dashboard</p>
+        <div className="stat-card">
+          <h3>Total Patients</h3>
+          <br/>
+          <p>{stats.totalPatients}</p>      
+        </div>
+        <div className="stat-card">
+          <h3>Total Records</h3>
+          <br/>
+          <p>{stats.totalRecords}</p>
+        </div>
+        <div className="stat-card">
+          <h3>Total Consents</h3>
+          <br/>
+          <p>{stats.totalConsents}</p>
+        </div>
+        <div className="stat-card">
+          <h3>Active Consents</h3>
+          <br/>
+          <p>{stats.activeConsents}</p>
+        </div>
+        <div className="stat-card">
+          <h3>Pending Consents</h3>
+          <br/>
+          <p>{stats.pendingConsents}</p>
+        </div>
+        <div className="stat-card">
+          <h3>Total Transactions</h3>
+          <br/>
+          <p>{stats.totalTransactions}</p>
         </div>
       </div>
     </div>

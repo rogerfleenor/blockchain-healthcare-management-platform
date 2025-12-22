@@ -17,8 +17,6 @@ const ConsentManagement = ({ account }) => {
 
   const showConsentsKeys = ['patientId', 'purpose', 'status', 'createdAt', 'blockchainTxHash'];
 
-  const [on, setOn] = React.useState(false);
-
   // Implement fetchConsents function
   useEffect(() => {
     const fetchConsents = async () => {
@@ -61,17 +59,17 @@ const ConsentManagement = ({ account }) => {
     }
   };
 
-  // TODO: Implement updateConsentStatus function
+  // Implement updateConsentStatus function
   // This should update a consent's status (e.g., from pending to active)
-  const handleUpdateStatus = async (consentId, newStatus, eTarget) => {
-    console.log('eTargetChecked', eTarget.checked);
-    console.log('eTarget', eTarget);
+  const handleUpdateStatus = async (consentId, newStatus) => {
     try {
       // Call apiService.updateConsent to update the status
-      await apiService.updateConsent(consentId, {status: newStatus});
-      // Refresh consents list
-      const response = await apiService.getConsents(formData.patientId, filterStatus);
-      setConsents(response.consents);
+      await apiService.updateConsent(consentId, {status: newStatus}).then(async () => {
+        // Refresh consents list
+        const response = await apiService.getConsents(formData.patientId, filterStatus);
+        setConsents(response.consents);
+      });
+     
     } catch (err) {
       alert('Failed to update consent: ' + err.message);
     }
@@ -81,6 +79,14 @@ const ConsentManagement = ({ account }) => {
     return (
       <div className="consent-management-container">
         <div className="loading">Loading consents...</div>
+      </div>
+    );
+  }
+
+    if (error) {
+    return (
+      <div className="consent-management-container">
+        <div className="error">Error loading consents: {error}</div>
       </div>
     );
   }
@@ -174,7 +180,7 @@ const ConsentManagement = ({ account }) => {
             </thead>
             <tbody>
               {consents.map((consent, index) => (
-                <tr className="table-row">
+                <tr className="table-row" id={consent.id}>
                   {Object.entries(consent).map(([key, value]) => {
                     if (showConsentsKeys.includes(key)) {
                       if (key === 'status') {
@@ -184,7 +190,7 @@ const ConsentManagement = ({ account }) => {
                             <input
                               type="checkbox"
                               checked={value === 'active' ? true : false}
-                              onChange={(e) => handleUpdateStatus(consent.id, value, e.target)}
+                              onChange={(e) => handleUpdateStatus(consent.id, value === 'active' ? 'pending' : 'active')}
                             />
                             <span className="slider"/>
                           </label>

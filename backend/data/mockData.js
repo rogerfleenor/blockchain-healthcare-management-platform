@@ -504,7 +504,7 @@ const mockData = {
       "purpose": "Data Sharing with Research Institution",
       "walletAddress": "0x8ba1f109551bD432803012645Hac136c22C1729",
       "signature": "0x2345678901bcdef2345678901bcdef2345678901bcdef2345678901bcdef2345678901bcdef2345678901bcdef2345678901bcdef2345678901bcdef",
-      "status": "active",
+      "status": "pending",
       "createdAt": "2024-01-26T14:30:00Z",
       "blockchainTxHash": "0xbcd234efg567hij890klm123nop456qrs789tuv012wxy345za"
     },
@@ -514,7 +514,7 @@ const mockData = {
       "purpose": "Third-Party Analytics Access",
       "walletAddress": "0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bE",
       "signature": null,
-      "status": "pending",
+      "status": "active",
       "createdAt": "2024-01-28T09:00:00Z",
       "blockchainTxHash": null
     },
@@ -524,7 +524,7 @@ const mockData = {
       "purpose": "Insurance Provider Access",
       "walletAddress": "0x28C6c06298d514Db089934071355E5743bf21d60",
       "signature": "0x3456789012cdef3456789012cdef3456789012cdef3456789012cdef3456789012cdef3456789012cdef3456789012cdef3456789012cdef",
-      "status": "active",
+      "status": "pending",
       "createdAt": "2024-01-30T11:15:00Z",
       "blockchainTxHash": "0xcde345fgh678ijk901lmn234opq567rst890uvw123xyz456ab"
     },
@@ -574,7 +574,7 @@ const mockData = {
       "purpose": "Research Study Participation",
       "walletAddress": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
       "signature": "0x6789012345f6789012345f6789012345f6789012345f6789012345f6789012345f6789012345f6789012345f",
-      "status": "active",
+      "status": "pending",
       "createdAt": "2024-02-09T15:10:00Z",
       "blockchainTxHash": "0xfgh678ijk901lmn234opq567rst890uvw123xyz456abc789de"
     },
@@ -635,7 +635,7 @@ const mockData = {
       "purpose": "Third-Party Analytics Access",
       "walletAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
       "signature": null,
-      "status": "pending",
+      "status": "active",
       "createdAt": "2024-02-21T08:00:00Z",
       "blockchainTxHash": null
     }

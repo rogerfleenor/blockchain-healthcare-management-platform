@@ -87,7 +87,7 @@ const TransactionHistory = ({ account }) => {
             </thead>
             <tbody>
               {transactions.map((transaction, index) => (
-                <tr className="table-row">
+                <tr className="table-row" key={transaction.id}>
                   <td>{transaction.type}</td>
                   <td>{transaction.from}</td>
                   <td>{transaction.to}</td>

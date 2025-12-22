@@ -189,7 +189,7 @@ const ConsentManagement = ({ account }) => {
             </thead>
             <tbody>
               {consents.map((consent, index) => (
-                <tr className="table-row" id={consent.id}>
+                <tr className="table-row" key={consent.id}>
                   {Object.entries(consent).map(([key, value]) => {
                     if (showConsentsKeys.includes(key)) {
                       if (key === 'status') {

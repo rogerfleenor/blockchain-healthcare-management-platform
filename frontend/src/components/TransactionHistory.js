@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import './TransactionHistory.css';
 import { apiService } from '../services/apiService';
 
@@ -6,6 +6,19 @@ const TransactionHistory = ({ account }) => {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
+
+  const filteredTransactions = useMemo(() => {
+    if (!search) return transactions;
+    const q = search.toLowerCase();
+    const result = transactions.filter((transaction) =>
+      Object.values(transaction).some((value) =>
+        String(value).toLowerCase().includes(q)
+      )
+    );
+    console.log('result', result);
+    return result;
+  }, [transactions, search]);
 
   // Implement fetchTransactions function
   useEffect(() => {
@@ -63,9 +76,14 @@ const TransactionHistory = ({ account }) => {
     <div className="transaction-history-container">
       <div className="transaction-header">
         <h2>Transaction History</h2>
-        {account && (
-          <div className="wallet-filter">
-            Filtering for: {formatAddress(account)}
+        {account && (<div>
+          Filters &nbsp;
+          <button className="wallet-filter" onClick={() => setSearch(account)}>
+            {formatAddress(account)}
+          </button>&nbsp;
+          <button className="wallet-filter" onClick={() => setSearch('')}>
+            Reset
+          </button>
           </div>
         )}
       </div>
@@ -86,7 +104,7 @@ const TransactionHistory = ({ account }) => {
               </tr>
             </thead>
             <tbody>
-              {transactions.map((transaction, index) => (
+              {filteredTransactions.map((transaction, index) => (
                 <tr className="table-row" key={transaction.id}>
                   <td>{transaction.type}</td>
                   <td>{transaction.from}</td>
@@ -106,5 +124,3 @@ const TransactionHistory = ({ account }) => {
 };
 
 export default TransactionHistory;
-
-

@@ -7,13 +7,16 @@ const TransactionHistory = ({ account }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // TODO: Implement fetchTransactions function
+  // Implement fetchTransactions function
   useEffect(() => {
     const fetchTransactions = async () => {
       setLoading(true);
       try {
-        // TODO: Call apiService.getTransactions with account address if available
-        // TODO: Update transactions state
+        // Call apiService.getTransactions with account address if available
+        const response = await apiService.getTransactions();
+        // Update transactions state
+        setTransactions(response.transactions);
+        setError(null);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -30,8 +33,14 @@ const TransactionHistory = ({ account }) => {
   };
 
   const formatDate = (timestamp) => {
-    // TODO: Format the timestamp to a readable date
-    return timestamp;
+    // Format the timestamp to a readable date
+    return new Date(timestamp).toLocaleString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   };
 
   if (loading) {
@@ -60,16 +69,38 @@ const TransactionHistory = ({ account }) => {
           </div>
         )}
       </div>
-
-      {/* TODO: Display transactions list */}
+      {/* Display transactions list */}
       {/* Show: type, from, to, amount, currency, status, timestamp, blockchainTxHash */}
-      <div className="transactions-list">
-        {/* Your implementation here */}
-        <div className="placeholder">
-          <p>Transaction list will be displayed here</p>
-          <p>Implement the transaction list rendering</p>
+        <div className="table-wrapper">
+          <table className="clean-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Amount</th>
+                <th>Currency</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Blockchain Tx Hash</th>
+              </tr>
+            </thead>
+            <tbody>
+              {transactions.map((transaction, index) => (
+                <tr className="table-row">
+                  <td>{transaction.type}</td>
+                  <td>{transaction.from}</td>
+                  <td>{transaction.to}</td>
+                  <td>{transaction.amount}</td>
+                  <td>{transaction.currency}</td>
+                  <td>{transaction.status}</td>
+                  <td>{formatDate(transaction.timestamp)}</td>
+                  <td>{transaction.blockchainTxHash}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
     </div>
   );
 };

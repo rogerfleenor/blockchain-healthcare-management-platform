@@ -4,6 +4,9 @@
 
 Thank you for taking the time to complete this assessment.
 
+## Loom Video Walkthrough:
+https://www.loom.com/share/1662c7ead5894a3482daf7a79ae6c888
+
 ## Overview
 
 You will be implementing the **frontend** of a healthcare data management platform with blockchain-based consent tracking. The backend implementation is already complete - you should not modify it. Your focus is on the frontend implementation.
@@ -172,5 +175,6 @@ We're looking for:
 - Send me the repository URL once you're done.
 
 Good luck! 🎯
+
 
 

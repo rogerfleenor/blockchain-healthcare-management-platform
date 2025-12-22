@@ -36,8 +36,7 @@ const ConsentManagement = ({ account }) => {
     fetchConsents();
   }, [filterStatus]);
 
-  // TODO: Implement createConsent function
-  // This should:
+  // Implement createConsent function
   // 1. Sign a message using signMessage from useWeb3 hook
   // 2. Call apiService.createConsent with the consent data and signature
   // 3. Refresh the consents list
@@ -49,11 +48,21 @@ const ConsentManagement = ({ account }) => {
     }
 
     try {
-      // TODO: Implement consent creation with signature
+      // Implement consent creation with signature
       // 1. Create a message to sign (e.g., "I consent to: {purpose} for patient: {patientId}")
       // 2. Sign the message using signMessage
+      const signature = await signMessage(`I consent to: ${formData.purpose} for patient: ${formData.patientId}`);
       // 3. Call apiService.createConsent with patientId, purpose, account, and signature
+      await apiService.createConsent({
+        patientId: formData.patientId,
+        purpose: formData.purpose,
+        walletAddress: account,
+        signature: signature
+      });
       // 4. Refresh consents and reset form
+      const response = await apiService.getConsents(formData.patientId, filterStatus);
+      setConsents(response.consents);
+      setFormData({ patientId: '', purpose: '' });
     } catch (err) {
       alert('Failed to create consent: ' + err.message);
     }

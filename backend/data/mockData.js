@@ -638,6 +638,16 @@ const mockData = {
       "status": "active",
       "createdAt": "2024-02-21T08:00:00Z",
       "blockchainTxHash": null
+    },
+    {
+      "id": "consent-1766365591088",
+      "patientId": "patient-016",
+      "purpose": "Third-Party Analytics Access",
+      "walletAddress": "0x1429a1f662ee3a9e1e25cb22fb0dc45d59595dcf",
+      "signature": "0xe99f8ea7537f26be311c0e5655809f0a1ac4494ca3f6bb9395931f110c5a175f68ee745f775f97fc621177aced80d44cbcdc0fa97d6591c37e1ea34e4e8377f31b",
+      "status": "active",
+      "createdAt": "2025-12-22T01:06:31.088Z",
+      "blockchainTxHash": null
     }
   ],
   "transactions": [
